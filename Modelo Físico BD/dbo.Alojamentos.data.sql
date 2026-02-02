@@ -1,0 +1,7 @@
+INSERT INTO [dbo].[Alojamentos] ([Id_Alojamento], [Topologia], [Descrição], [Regime], [Preço], [Cod_Hotel]) VALUES (1, N'Quarto Duplo', N'Oferta Especial - Quarto Duplo (para hóspedes com mais de 55 anos de idade)', N'APA', CAST(81.0000 AS Money), 1)
+INSERT INTO [dbo].[Alojamentos] ([Id_Alojamento], [Topologia], [Descrição], [Regime], [Preço], [Cod_Hotel]) VALUES (2, N'Quarto Twin', N'Quarto superior com Varanda virada para a Serra da Estrela', N'APA', CAST(70.0000 AS Money), 1)
+INSERT INTO [dbo].[Alojamentos] ([Id_Alojamento], [Topologia], [Descrição], [Regime], [Preço], [Cod_Hotel]) VALUES (3, N'Quarto Familiar', N'Quarto Familiar (2 Adultos + 1 Criança até 12 anos)', N'MP', CAST(45.0000 AS Money), 2)
+INSERT INTO [dbo].[Alojamentos] ([Id_Alojamento], [Topologia], [Descrição], [Regime], [Preço], [Cod_Hotel]) VALUES (4, N'Quarto Duplo ou Twin', N'Suite Delux', N'APA', CAST(100.0000 AS Money), 2)
+INSERT INTO [dbo].[Alojamentos] ([Id_Alojamento], [Topologia], [Descrição], [Regime], [Preço], [Cod_Hotel]) VALUES (17, N'Quarto Duplo', N'Twin Standard', N'APA', CAST(28.0000 AS Money), 7)
+INSERT INTO [dbo].[Alojamentos] ([Id_Alojamento], [Topologia], [Descrição], [Regime], [Preço], [Cod_Hotel]) VALUES (18, N'Quarto Duplo', N'Twin Superior', N'APA', CAST(40.0000 AS Money), 7)
+INSERT INTO [dbo].[Alojamentos] ([Id_Alojamento], [Topologia], [Descrição], [Regime], [Preço], [Cod_Hotel]) VALUES (20, N'Quarto Duplo', N'Quarto Executivo', N'APA', CAST(30.0000 AS Money), 8)

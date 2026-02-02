@@ -1,0 +1,35 @@
+CREATE TABLE [dbo].[Hoteis] (
+    [Cod_Hotel]   INT            NOT NULL,
+    [Site]        NVARCHAR (100) NULL,
+    [Nome]        NVARCHAR (30)  NULL,
+    [Descrição]   TEXT           NULL,
+    [Categoria]   NCHAR (30)     NULL,
+    [Localização] NCHAR (100)    NULL,
+    PRIMARY KEY CLUSTERED ([Cod_Hotel] ASC)
+);
+
+CREATE TABLE [dbo].[Alojamentos] (
+    [Id_Alojamento] INT            NOT NULL,
+    [Topologia]     NVARCHAR (100) NULL,
+    [Descrição]     TEXT           NULL,
+    [Regime]        NVARCHAR (30)  NULL,
+    [Preço]         MONEY          NULL,
+    [Cod_Hotel]     INT            NULL,
+    PRIMARY KEY CLUSTERED ([Id_Alojamento] ASC),
+    FOREIGN KEY ([Cod_Hotel]) REFERENCES [dbo].[Hoteis] ([Cod_Hotel])
+);
+
+CREATE TABLE [dbo].[Reservas] (
+    [N_Reserva]        INT            NOT NULL,
+    [Data_Reserva]     NVARCHAR (10)  NULL,
+    [Data_Entrada]     NVARCHAR (10)  NULL,
+    [Data_Saida]       NVARCHAR (10)  NULL,
+    [Nome_Cliente]     NVARCHAR (100) NULL,
+    [Contacto_Cliente] NVARCHAR (12)  NULL,
+    [E_Mail Cliente]   NVARCHAR (50)  NULL,
+    [Morada_Cliente]   NVARCHAR (100) NULL,
+    [Id_Alojamento]    INT            NULL,
+    PRIMARY KEY CLUSTERED ([N_Reserva] ASC),
+    FOREIGN KEY ([Id_Alojamento]) REFERENCES [dbo].[Alojamentos] ([Id_Alojamento])
+);
+
