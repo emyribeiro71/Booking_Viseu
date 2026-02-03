@@ -46,5 +46,14 @@ namespace Booking_Viseu
             ScriptManager.RegisterStartupScript(this, GetType(), "Popup", "successalert();", true);
         }
 
+        protected void GV_Alojamentos_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Lbl_Tipo_alojamento.Visible = true;
+            Lbl_Valor.Visible = true;
+            Lbl_Tipo_alojamento.Text = GV_Alojamentos.Rows[GV_Alojamentos.SelectedIndex].Cells[1].Text;
+            Lbl_Valor.Text = GV_Alojamentos.Rows[GV_Alojamentos.SelectedIndex].Cells[4].Text;
+            GV_Alojamentos.Visible = false;
+            Painel_Reserva.Visible = false;
+        }
     }
 }

@@ -165,8 +165,11 @@
 
 
             
-            <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False" DataSourceID="Dados_Alojamentos_hotel">
+            <asp:GridView ID="GV_Alojamentos" runat="server" AutoGenerateColumns="False" DataSourceID="Dados_Alojamentos_hotel" OnSelectedIndexChanged="GV_Alojamentos_SelectedIndexChanged">
                 <Columns>
+                    <asp:ImageField DataImageUrlField="id_alojamento" DataImageUrlFormatString="~/imagens/alojamento/{0}.jpg">
+                        <ControlStyle Height="80px" Width="80px" />
+                    </asp:ImageField>
                     <asp:BoundField DataField="Topologia" HeaderText="Topologia" SortExpression="Topologia">
                     <ItemStyle Font-Bold="True" />
                     </asp:BoundField>
@@ -178,7 +181,7 @@
                     <asp:CommandField ButtonType="Image" SelectImageUrl="~/Imagens/Site/botao_reservar.png" ShowSelectButton="True" />
                 </Columns>
             </asp:GridView>
-            <asp:SqlDataSource ID="Dados_Alojamentos_hotel" runat="server" ConnectionString="<%$ ConnectionStrings:Bd_HoteisConnectionString %>" SelectCommand="SELECT [Topologia], [Descrição], [Regime], [Preço] FROM [Alojamentos] WHERE ([Cod_Hotel] = @Cod_Hotel)">
+            <asp:SqlDataSource ID="Dados_Alojamentos_hotel" runat="server" ConnectionString="<%$ ConnectionStrings:Bd_HoteisConnectionString %>" SelectCommand="SELECT [Topologia], [Descrição], [Regime], [Preço], [Id_Alojamento] FROM [Alojamentos] WHERE ([Cod_Hotel] = @Cod_Hotel)">
                 <SelectParameters>
                     <asp:QueryStringParameter Name="Cod_Hotel" QueryStringField="cod_hotel" Type="Int32" />
                 </SelectParameters>
