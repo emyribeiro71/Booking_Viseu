@@ -54,6 +54,11 @@ namespace Booking_Viseu
             Lbl_Valor.Text = GV_Alojamentos.Rows[GV_Alojamentos.SelectedIndex].Cells[4].Text;
             GV_Alojamentos.Visible = false;
             Painel_Reserva.Visible = false;
+
+            // carregar a iamgem para oimg 
+            Img_Alojamento.Visible = true;
+            Painel_Reserva.Visible = true;
+            Img_Alojamento.ImageUrl = "~/imagens/alojamentos" + GV_Alojamentos.Rows[GV_Alojamentos.SelectedIndex].Cells[1].Text + ".jpg";
         }
     }
 }

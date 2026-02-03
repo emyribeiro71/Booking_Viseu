@@ -250,6 +250,8 @@
                                 <td style="padding-top: 20px; padding-left: 1%; width:3%">
                                     <!-- validação do nome -->
                                     
+                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ControlToValidate="Txt_nome" ErrorMessage="O nome é obrigatorio" ForeColor="Red">*</asp:RequiredFieldValidator>
+                                    
                                 </td>
                             </tr>
                         </table>
@@ -328,6 +330,9 @@
                                     <br />
                                     <div style="text-align:right">
                                         <asp:Button runat="server" style="margin-right:20px" class="btn btn-warning" Text="Reservar" Width="150px" OnClick="Reservar_Click" />
+                                        <asp:ValidationSummary ID="ValidationSummary1" runat="server" DisplayMode="List" ForeColor="Red" />
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="Txt_Email" ErrorMessage="O formato do email esta incorreto." ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*">*</asp:RegularExpressionValidator>
+                                        O
                                     </div>
                                 </td>
                             </tr>
