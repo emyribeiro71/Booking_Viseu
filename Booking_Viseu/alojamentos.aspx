@@ -58,8 +58,23 @@
             color: #245269;
         }
 
+        .auto-style6 {
+            width: 1005px;
+            height: 87px;
+        }
+
     </style>
 
+    <script>
+        function Validar_codigo(sender, arg)
+        {
+            if (arg.Value == "ESENDESCONTO")
+                return agr.IsValid = true;
+            else 
+                return agr.IsValid = false;
+
+        }
+    </script>
 </head>
 
 
@@ -203,11 +218,13 @@
                                 <td style="width:20%">
                                     <div class="form-group">
                                         <label for="email">Data Entrada:</label>
-                                        <asp:TextBox type="date" class="form-control" ID="Txt_DataEntrada" runat="server" AutoPostBack="true" OnTextChanged="Txt_DataEntrada_TextChanged" Style="width:100%" ></asp:TextBox>
+                                        <asp:TextBox type="date" class="form-control" ID="Txt_DataEntrada" runat="server" AutoPostBack="true" OnTextChanged="Txt_DataEntrada_TextChanged" Width="116px" ></asp:TextBox>
                                     </div>
                                 </td>
                                 <td style="padding-top: 20px; width:4%; padding-left: 1%">
                                      <!-- validação da data de entrada -->   
+
+                                     <asp:CompareValidator ID="CompareValidator1" runat="server" ControlToCompare="txt_dataatual" ControlToValidate="Txt_DataEntrada" ErrorMessage="A data de entrada temde ser maior ou igual a hoje" ForeColor="Red" Operator="GreaterThanEqual" Type="Date">*</asp:CompareValidator>
 
                                 </td>
                                 <td style="width:20%"">
@@ -219,11 +236,13 @@
                                 <td style="padding-top:10px; padding-left:1% ; width:4%">
                                     <!-- validação da data de saída-->     
                                     
+                                    <asp:CompareValidator ID="CompareValidator2" runat="server" ControlToCompare="Txt_DataEntrada" ControlToValidate="data_saida" ErrorMessage="A data de saida tem de ser maior que a data de entrada" ForeColor="Red" Operator="GreaterThan" Type="Date">*</asp:CompareValidator>
+                                    
                                 </td>
                                 <td style="width:6%">
                                     <div class="form-group">
                                         <label for="ndias">Dias:</label>
-                                        <asp:TextBox type="text" class="form-control" style="text-align:center" ID="Txt_ndias" runat="server" ReadOnly="True" Width="100%" AutoPostBack="True" CausesValidation="True">0</asp:TextBox>
+                                        <asp:TextBox type="text" class="form-control" style="text-align:center" ID="Txt_ndias" runat="server" ReadOnly="True" Width="100%" AutoPostBack="True" CausesValidation="True" OnTextChanged="Txt_ndias_TextChanged">0</asp:TextBox>
                                     </div>
                                 </td>
                                 <td style="padding-top: 20px; padding-left: 1%; width:4%" >
@@ -295,6 +314,8 @@
                                 <td style="padding-top: 20px; padding-left: 1%; width:3%">
                                     <!-- validação do telefone-->
 
+                                    <asp:CompareValidator ID="CompareValidator3" runat="server" ControlToValidate="Txt_Telefone" ErrorMessage="O telefone so pode ter digitos numericos " ForeColor="Red" Operator="DataTypeCheck" Type="Integer">*</asp:CompareValidator>
+
                                 </td>
                             </tr>
                         </table>
@@ -310,15 +331,20 @@
                                 <td style="padding-top: 20px; padding-left: 1%; width:3%">
                                     <!-- validação do email-->
 
+                                    <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="Txt_Email" Display="Dynamic" ErrorMessage="O formato do email esta incorreto." ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*">*</asp:RegularExpressionValidator>
+                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ControlToValidate="Txt_email" Display="Dynamic" ErrorMessage="O email  é obrigatorio" ForeColor="Red">*</asp:RequiredFieldValidator>
+
                                 </td>
                                 <td style="width:22%">
                                     <div class="form-group">
                                         <label for="CodigoPromocional">Código Promocional:</label>
-                                        <asp:TextBox class="form-control" ID="Txt_CodigoPromocional" Width="100%" runat="server" TextMode="Phone" MaxLength="9" />
+                                        <asp:TextBox class="form-control" ID="Txt_CodigoPromocional" Width="100%" runat="server" TextMode="Phone" MaxLength="20" />
                                     </div>
                                 </td>
                                 <td style="padding-top: 20px; padding-left: 1%; width:3%">
                                     <!-- validação do código promocional-->
+
+                                    <asp:CustomValidator ID="CustomValidator1" runat="server" ClientValidationFunction="Validar_codigo" ControlToValidate="Txt_CodigoPromocional" ErrorMessage="O codigo não é valido" ForeColor="Red">*</asp:CustomValidator>
 
                                 </td>
                             </tr>
@@ -326,13 +352,11 @@
                         
                         <table>
                             <tr>
-                                <td style="width:1005px">
+                                <td class="auto-style6">
                                     <br />
                                     <div style="text-align:right">
                                         <asp:Button runat="server" style="margin-right:20px" class="btn btn-warning" Text="Reservar" Width="150px" OnClick="Reservar_Click" />
                                         <asp:ValidationSummary ID="ValidationSummary1" runat="server" DisplayMode="List" ForeColor="Red" />
-                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="Txt_Email" ErrorMessage="O formato do email esta incorreto." ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*">*</asp:RegularExpressionValidator>
-                                        O
                                     </div>
                                 </td>
                             </tr>

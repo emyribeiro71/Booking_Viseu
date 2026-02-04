@@ -15,6 +15,7 @@ namespace Booking_Viseu
             txt_dataatual.Text = DateTime.Now.Date.ToString();
 
             // Adicionar ao Cookie dos Visitados o ID do Hotel escolhido
+            Response.Cookies["vistados"].Value = Request.QueryString["cod_hotel"].ToString();
 
         }
         protected void GDV_Alojamentos_SelectedIndexChanged(object sender, EventArgs e)
@@ -39,7 +40,13 @@ namespace Booking_Viseu
         protected void calcular_valor_pagar()
         {
             // calcular o número de dias
-
+            if (Txt_DataEntrada.Text != "" && data_saida.Text != "")
+            {
+                TimeSpan dias = DateTime.Parse(data_saida.Text) - DateTime.Parse(Txt_DataEntrada.Text);
+                Txt_ndias.Text = dias.Days.ToString();
+                string valor = Lbl_Valor.Text.Substring(0,Lbl_Valor.Text.Length - 2);
+                Txt_Total.Text = ((double.Parse(valor) * int.Parse(Txt_ndias.Text)).ToString()) + " €";
+            }
         }
         protected void Reservar_Click(object sender, EventArgs e)
         {
@@ -59,6 +66,11 @@ namespace Booking_Viseu
             Img_Alojamento.Visible = true;
             Painel_Reserva.Visible = true;
             Img_Alojamento.ImageUrl = "~/imagens/alojamentos" + GV_Alojamentos.Rows[GV_Alojamentos.SelectedIndex].Cells[1].Text + ".jpg";
+        }
+
+        protected void Txt_ndias_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
