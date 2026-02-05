@@ -12,11 +12,22 @@ namespace Booking_Viseu
         protected void Page_Load(object sender, EventArgs e)
         {
             // Escrever a data atual no banner 
-            txt_dataatual.Text = DateTime.Now.Date.ToString();
+            txt_dataatual.Text = DateTime.Now.Date.ToLongDateString();
 
             // Adicionar ao Cookie dos Visitados o ID do Hotel escolhido
-            Response.Cookies["vistados"].Value = Request.QueryString["cod_hotel"].ToString();
+            if (Request.QueryString["cod_hotel"] != null)
+            {
+                if (Request.Cookies["visitados"] == null)
+                    Response.Cookies["visitados"].Value = Request.QueryString["cod_hotel"].ToString();
+                else
+                {
+                    if (!Request.Cookies["visitados"].Value.ToString().Contains(Request.QueryString["cod_hotel"].ToString() + " , "))
+                        Response.Cookies["visitados"].Value = Request.Cookies["visitados"].Value.ToString() + " , " + Request.QueryString["cod_hotel"].ToString();
 
+
+                }
+                    
+            }
         }
         protected void GDV_Alojamentos_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -24,7 +35,7 @@ namespace Booking_Viseu
 
 
             // Esconder o gridview com os dados dos alojamentos disponiveis
-
+            GV_Alojamentos.Visible = false;
 
             // Mostrar o painel de reserva para iniciar o preenchimento dos dados do cliente
 
